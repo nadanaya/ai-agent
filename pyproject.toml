@@ -3,41 +3,46 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ai-agent-audit-system"
-version = "0.1.0"
-description = "Project audit agent with LangGraph, Discord commands, Supabase scripts, and PDF reports."
+name = "ai-agent"
+version = "0.2.0"
+description = "Project audit agent with LangGraph-style workflows, Discord commands, Supabase schema, and PDF/Markdown reports."
 requires-python = ">=3.11"
 dependencies = [
     "pandas",
     "numpy",
     "langchain==1.2.15",
     "langgraph==1.1.6",
+    "langchain-openai>=1.3.2",
     "psycopg[binary]",
-    "sqlalchemy>=2.0,<3.0",
-    "apscheduler>=3.10,<4.0",
     "pydantic>=2.0,<3.0",
-    "openai>=1.0,<2.0",
+    "python-dotenv>=1.0,<2.0",
+    "reportlab>=4.0,<5.0",
+    "requests>=2.31,<3.0",
     "discord.py>=2.3,<3.0",
-    "python-dotenv==1.0.1",
-    "reportlab==4.0.4",
-    "requests==2.31.0",
-    "supabase>=2,<3"
 ]
 
 [project.optional-dependencies]
 dev = [
-    "python-dotenv",
     "pytest>=8.0",
     "pytest-cov",
     "ruff",
 ]
+
+[project.scripts]
+ai-agent = "ai_agent.cli.main:main"
+ai-agent-discord = "ai_agent.discord_bot.bot:main"
 
 [tool.setuptools.packages.find]
 include = ["ai_agent*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = ["-p", "no:cacheprovider"]
+markers = [
+    "integration: requires live PostgreSQL/Supabase or external API",
+]
 
 [tool.ruff]
-target-version = "py311"
-line-length = 120
+exclude = [
+    "ai_agent.egg-info",
+]

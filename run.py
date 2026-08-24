@@ -1,5 +1,5 @@
-from ai_agent._cli.preview import main
+from ai_agent.cli.main import main
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

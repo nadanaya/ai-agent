@@ -1,4 +1,4 @@
-from ai_agent._discord.bot import main, run_audit_pipeline
+from ai_agent.discord_bot.bot import main
 
 
 if __name__ == "__main__":
