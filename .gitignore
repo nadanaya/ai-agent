@@ -1,0 +1,29 @@
+.env
+.env.*
+!.env.template
+.DS_Store
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+uv.lock
+*.egg-info/
+dist/
+build/
+
+# Local PostgreSQL dev cluster
+.pgdata/
+
+# Local repo-repair working clone (not part of this project)
+.repo_repair_clone/
+
+# Generated audit artifacts
+*.db
+audit_archive/
+.test-output/
